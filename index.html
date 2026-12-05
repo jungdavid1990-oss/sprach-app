@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sprach-App</title>
+  <link rel="stylesheet" href="app/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2f6f5e">
+  <link rel="icon" href="bilder/icon-192.png">
+  <link rel="apple-touch-icon" href="bilder/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Sprach-App">
+</head>
+<body>
+  <header>
+    <h1>Sprach-App</h1>
+    <div class="auswahl">
+      <label>Sprache <select id="wahlSprache"></select></label>
+      <label>Thema <select id="wahlThema"></select></label>
+      <label>Übung
+        <select id="wahlModus">
+          <option value="hoeren">Hören &amp; nachsprechen</option>
+          <option value="sagen">Deutsch sehen → sprechen</option>
+          <option value="schreiben">Deutsch sehen → schreiben</option>
+        </select>
+      </label>
+    </div>
+    <details class="einstellungen">
+      <summary>Stimme &amp; Tempo</summary>
+      <div class="auswahl">
+        <label>Stimme <select id="wahlStimme"></select></label>
+        <label>Tempo <span class="tempo"><input type="range" id="tempo" min="0.6" max="1.1" step="0.05" value="0.85"> <span id="tempoWert"></span></span></label>
+      </div>
+    </details>
+  </header>
+
+  <main>
+    <section class="karte" id="karte">
+      <div class="thema" id="kThema"></div>
+      <div class="ziel" id="kZiel"></div>
+      <div class="deutsch" id="kDeutsch"></div>
+      <button id="btnDeutsch" class="klein" hidden>Übersetzung zeigen</button>
+
+      <div class="knoepfe">
+        <button id="btnHoeren" title="Anhören (A)">▶ Anhören</button>
+        <button id="btnLangsam" title="Langsam anhören (L)">🐢 Langsam</button>
+        <button id="btnSprechen" class="gross" title="Sprechen (Leertaste)">🎤 Sprechen</button>
+      </div>
+
+      <div class="schreiben" id="bereichSchreiben" hidden>
+        <input id="eingabe" type="text" autocomplete="off" spellcheck="false" placeholder="Hier schreiben …">
+        <button id="btnPruefen">Prüfen</button>
+      </div>
+
+      <div class="ergebnis" id="ergebnis" hidden>
+        <div class="wertung" id="wertung"></div>
+        <div class="woerter" id="woerter"></div>
+        <div class="verstanden" id="verstanden"></div>
+      </div>
+
+      <div class="unten">
+        <div class="haken">
+          <label><input type="checkbox" id="textVerstecken"> Fremdsprache erst nach dem Sprechen zeigen</label><br>
+          <label><input type="checkbox" id="deutschSofort"> Übersetzung sofort zeigen</label><br>
+          <label><input type="checkbox" id="tonAn" checked> Ton bei richtiger Antwort</label>
+        </div>
+        <button id="btnWeiter" title="Weiter (Enter)">Weiter →</button>
+      </div>
+    </section>
+
+    <section class="stand" id="stand"></section>
+    <p class="hinweis" id="hinweis"></p>
+  </main>
+
+  <!-- Reihenfolge: erst die App, dann Themen, dann Sprachen. Neue Sprache = neue Datei + eine Zeile hier. -->
+  <script src="app/app.js"></script>
+  <script src="sprachen/themen.js"></script>
+  <script src="sprachen/es.js"></script>
+  <script src="sprachen/it.js"></script>
+  <script src="sprachen/nl.js"></script>
+  <script src="sprachen/pl.js"></script>
+  <script src="sprachen/fr.js"></script>
+  <script src="sprachen/en.js"></script>
+</body>
+</html>
